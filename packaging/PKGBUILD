@@ -1,0 +1,48 @@
+# Maintainer: adelmonte
+pkgname=network-daemon
+pkgver=0.4.0
+pkgrel=1
+pkgdesc='Network manager daemon: Wi-Fi via iwd, Ethernet, WireGuard, OpenVPN'
+arch=('x86_64')
+url='https://github.com/adelmonte/network-daemon'
+license=('GPL-3.0-or-later')
+depends=('iwd' 'gcc-libs' 'glibc')
+optdepends=('nftables: sharing a connection over a hotspot'
+            'openvpn: OpenVPN connections'
+            'network-tui: terminal UI')
+backup=('etc/iwd/main.conf')
+makedepends=('cargo')
+# The repository is private, so the source is a local tarball made with
+#   git archive --prefix=network-daemon-$pkgver/ -o packaging/network-daemon-$pkgver.tar.gz v$pkgver
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+options=('!lto')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen --release
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/${CARGO_BUILD_TARGET:-.}/release/network-daemon "$pkgdir/usr/bin/network-daemon"
+  install -Dm644 packaging/network-daemon.toml "$pkgdir/usr/lib/supervisor/network-daemon.toml"
+  install -Dm644 packaging/network-daemon.service "$pkgdir/usr/lib/systemd/system/network-daemon.service"
+  install -Dm644 packaging/iwd-main.conf "$pkgdir/etc/iwd/main.conf"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

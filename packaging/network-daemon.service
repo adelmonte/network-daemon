@@ -1,0 +1,13 @@
+[Unit]
+Description=network-daemon (Wi-Fi via iwd, wired, VPN)
+Wants=iwd.service network.target
+After=dbus.service iwd.service
+Before=network.target
+Conflicts=NetworkManager.service systemd-networkd.service
+
+[Service]
+ExecStart=/usr/bin/network-daemon
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
