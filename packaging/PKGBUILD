@@ -1,6 +1,6 @@
 # Maintainer: adelmonte
 pkgname=network-daemon
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Network manager daemon: Wi-Fi via iwd, Ethernet, WireGuard, OpenVPN'
 arch=('x86_64')
