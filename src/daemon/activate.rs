@@ -657,6 +657,22 @@ impl Daemon {
             return;
         }
         let st = &self.store.state;
+        // A wired port that's switched off never reports a cable: switch the
+        // managed ones on, and the carrier event that follows connects them.
+        let down: Vec<u32> = self
+            .links
+            .links
+            .values()
+            .filter(|l| l.kind == "ether" && !l.up && l.controller.is_none())
+            .filter(|l| !st.unmanaged.contains(&l.name) && !st.no_autoconnect.contains(&l.name) && !self.wired_blocked.contains(&l.name))
+            .map(|l| l.index)
+            .collect();
+        for index in down {
+            if let Err(e) = link::set_up(&self.nl, index, true).await {
+                tracing::warn!("switching on wired port {index}: {e}");
+            }
+        }
+        let st = &self.store.state;
         let idle: Vec<String> = self
             .links
             .links
