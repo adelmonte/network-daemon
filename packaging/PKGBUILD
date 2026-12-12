@@ -15,7 +15,7 @@ makedepends=('cargo')
 # The repository is private, so the source is a local tarball made with
 #   git archive --prefix=network-daemon-$pkgver/ -o packaging/network-daemon-$pkgver.tar.gz v$pkgver
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('aba3fcb161fcfc9b251b60d83cbb17b0a74d827c737c4d918b46f60a17368948')
+sha256sums=('bb63b71c62a3fc6d0b66ae70a58335e022835f3623bb9d3af45fd3cc9133351e')
 options=('!lto')
 
 prepare() {
