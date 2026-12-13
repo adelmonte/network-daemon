@@ -41,7 +41,6 @@ package() {
   cd "$pkgname-$pkgver"
   install -Dm755 target/${CARGO_BUILD_TARGET:-.}/release/network-daemon "$pkgdir/usr/bin/network-daemon"
   install -Dm644 packaging/network-daemon.toml "$pkgdir/usr/lib/supervisor/network-daemon.toml"
-  install -Dm644 packaging/network-daemon.service "$pkgdir/usr/lib/systemd/system/network-daemon.service"
   install -Dm644 packaging/iwd-main.conf "$pkgdir/etc/iwd/main.conf"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
