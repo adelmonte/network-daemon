@@ -6,7 +6,7 @@ pkgdesc='Network manager daemon: Wi-Fi via iwd, Ethernet, WireGuard, OpenVPN'
 arch=('x86_64')
 url='https://github.com/adelmonte/network-daemon'
 license=('GPL-3.0-or-later')
-depends=('iwd' 'gcc-libs' 'glibc')
+depends=('iwd' 'libgcc' 'glibc')
 optdepends=('nftables: sharing a connection over a hotspot'
             'openvpn: OpenVPN connections'
             'network-tui: terminal UI')
